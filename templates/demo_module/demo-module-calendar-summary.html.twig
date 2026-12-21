@@ -1,0 +1,20 @@
+{{ attach_library('demo_theme_2/demo-module-calendar-summary') }}
+<div class="demo-calendar-summary">
+  <div class="swiper-navigation">
+    <div class="swiper-button-prev">
+      {{ icon('demo_icon_pack', 'chevron-left', { size: 24 }) }}
+    </div>
+    <div class="swiper-button-next">
+      {{ icon('demo_icon_pack', 'chevron-right', { size: 24 }) }}
+    </div>
+  </div>
+  <div class="swiper">
+    <div class="swiper-wrapper">
+      {% for item in items %}
+        <div class="swiper-slide">
+          {{ item }}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>

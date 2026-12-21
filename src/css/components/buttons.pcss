@@ -1,0 +1,165 @@
+.btn {
+  --btn-bg: var(--color-primary);
+  --btn-color: #fff;
+  --btn-border: transparent;
+  --btn-hover-border: var(--btn-border);
+  --btn-hover-color: var(--btn-color);
+  --btn-hover-bg: color-mix(in srgb, var(--btn-bg), #000 10%);
+  --btn-focus-ring: color-mix(in srgb, var(--btn-bg), #000 25%);
+  --btn-py: 12px;
+  --btn-px: 20px;
+  --btn-fs: 14px;
+  --btn-radius: calc(var(--btn-height) / 2);
+  --btn-height: var(--input-height);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  height: var(--btn-height);
+  padding: var(--btn-py) var(--btn-px);
+  font-size: var(--btn-fs);
+  line-height: 1;
+  font-weight: var(--fw-medium);
+  box-shadow: var(--shadow);
+  background: var(--btn-bg);
+  color: var(--btn-color);
+  fill: var(--btn-color);
+  border-radius: var(--btn-radius);
+  cursor: pointer;
+  text-decoration: none;
+  user-select: none;
+  white-space: nowrap;
+  text-transform: uppercase;
+  transition: all var(--transition-func);
+
+  @media (--up-md) {
+    --btn-fs: 16px;
+    --btn-px: 40px;
+  }
+
+  &::after,
+  &::before {
+    color: var(--btn-color);
+  }
+
+  &.ajax-throbber-element {
+    color: transparent;
+    position: relative;
+
+    + .ajax-progress {
+      display: none;
+    }
+  }
+
+  &:focus:not([disabled]),
+  &:hover:not([disabled]) {
+    background: var(--btn-hover-bg);
+    color: var(--btn-hover-color);
+    border-color: var(--btn-border);
+    box-shadow: var(--shadow-active);
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &:focus-visible:not([disabled]) {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--btn-focus-ring);
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+/* Variations (ONLY variables) */
+.btn-primary {
+  --btn-bg: var(--color-primary);
+  --btn-hover-bg: var(--color-primary-hover);
+  --btn-color: var(--color-primary-content);
+}
+
+.btn-primary-outline {
+  --btn-bg: var(--color-base);
+  --btn-color: var(--color-base-content);
+  --btn-border: var(--color-primary);
+  --btn-hover-bg: var(--color-primary);
+  --btn-hover-color: var(--color-base);
+  border: 2px solid var(--btn-border);
+}
+
+.btn-secondary {
+  --btn-bg: var(--color-secondary);
+  --btn-hover-bg: var(--color-secondary-hover);
+  --btn-color: var(--color-secondary-content);
+}
+
+.btn-accent {
+  --btn-bg: var(--color-accent);
+  --btn-hover-bg: var(--color-accent-hover);
+  --btn-color: var(--color-accent-content);;
+}
+
+/* Sizes */
+.btn-sm {
+  --btn-height: 44px;
+  --btn-py: 0.4rem;
+  --btn-px: 0.8rem;
+  --btn-fs: 0.875rem;
+}
+
+.btn-lg {
+  --btn-height: 64px;
+  --btn-py: 0.85rem;
+  --btn-px: 1.6rem;
+  --btn-fs: 1.125rem;
+}
+
+.btn-circle {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: 0;
+}
+
+.btn-link {
+  --btn-fs: 14px;
+  --underline-color: var(--color-primary);
+  position: relative;
+  display: inline-block;
+  font-weight: var(--fw-medium);
+  font-size: var(--btn-fs);
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+
+  @media (--up-md) {
+    --btn-fs: 16px;
+  }
+
+  &:hover {
+    &::before {
+      opacity: 0;
+    }
+  }
+
+  &::before {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: var(--underline-color);
+    position: absolute;
+    top: calc(100% + 5px);
+    opacity: 1;
+    transition: opacity var(--transition-func);
+  }
+}
+
+.btn-link-secondary {
+  --underline-color: #FFE2AD;
+}

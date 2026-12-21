@@ -1,0 +1,74 @@
+{#
+/**
+ * @file
+ * Default theme implementation to display a single Drupal page while offline.
+ *
+ * All available variables are mirrored in page.html.twig.
+ * Some may be blank but they are provided for consistency.
+ *
+ * @see \Drupal\Core\Theme\ThemePreprocess::preprocessMaintenancePage()
+ *
+ * @ingroup themeable
+ */
+#}
+{{ attach_library('demo_theme_2/service-mode') }}
+{% set img_dir = '/' ~ directory ~ '/img/components' %}
+
+<header class="header" role="banner">
+  <div class="header__container container">
+    {% if logo %}
+      <a href="{{ front_page }}" title="{{ 'Home'|t }}" rel="home">
+        <img src="{{ logo }}" alt="{{ 'Home'|t }}"/>
+      </a>
+    {% endif %}
+  </div>
+  {{ page.highlighted }}
+</header>
+
+<main class="page-content" role="main">
+  <div class="page__container container">
+    <div class="block block-status">
+      <div class="container block-status__container">
+        <div class="block-status__body">
+          <div class="field-body">
+            <h2 class="text-secondary">SERVICE MODE</h2>
+            {{ page.content }}
+          </div>
+          <a class="btn-link" href="/">{{ 'Home'|t }}</a>
+        </div>
+        <div class="block-status__img">
+          <picture>
+            <source srcset="{{ img_dir ~ '/service-mode.webp'}}" media="all and (min-width: 768px)" type="image/webp" width="1024" height="566">
+            <img loading="eager" width="480" height="265" src="{{ img_dir ~ '/service-mode-mobile.webp'}}" alt="Service Mode">
+          </picture>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer__container container">
+    <nav>
+      <ul class="menu menu--social-media">
+        <li>
+          <a href="#" class="btn btn-secondary btn-circle btn-sm">
+            {{ icon('demo_icon_pack', 'instagram', {size: 24}) }}
+            <span class="visually-hidden">Instagram</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="btn btn-secondary btn-circle btn-sm">
+            {{ icon('demo_icon_pack', 'linkedin', {size: 24}) }}
+            <span class="visually-hidden">Linkedin</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <div class="block">
+      <div class="block__content">
+        <p>Copyright © {{ 'now'|date('Y') }} Company. All rights reserved.</p>
+      </div>
+    </div>
+  </div>
+</footer>

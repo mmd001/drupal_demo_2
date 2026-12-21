@@ -1,0 +1,72 @@
+@import '../../base/breakpoints.pcss';
+
+@layer components {
+  .demo-leave-request {
+    background: var(--color-base);
+    color: var(--color-base-content);
+
+    > h2 {
+      font-weight: var(--fw-medium);
+      font-size: 18px;
+      text-align: center;
+    }
+
+    .field-group {
+      margin-top: 12px;
+
+      @media (--up-md) {
+        margin-top: 24px;
+      }
+    }
+
+    .field-group__title {
+      margin-bottom: 8px;
+      padding: 8px 0;
+      text-transform: uppercase;
+      font-size: 14px;
+      font-weight: var(--fw-medium);
+      color: var(--color-primary);
+    }
+
+    .field-group__content {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 16px;
+      background: var(--color-base-100);
+      border-radius: 8px;
+    }
+
+    .field {
+      color: var(--color-base-500);
+      font-weight: var(--fw-medium);
+      font-size: 14px;
+
+      @media (--up-md) {
+        font-size: 16px;
+      }
+    }
+
+    .field-label {
+      color: var(--color-base-400);
+    }
+
+    .field--above {
+      font-weight: var(--fw-normal);
+    }
+
+    .timeline-tooltip {
+      margin-top: 16px;
+      text-align: right;
+
+      @media (--up-md) {
+        margin-top: 32px;
+      }
+    }
+
+    .timeline-tooltip__status {
+      justify-content: flex-end;
+    }
+  }
+}
+

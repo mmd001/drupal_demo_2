@@ -1,0 +1,14 @@
+@import '../base/breakpoints.pcss';
+
+@layer layouts {
+  body {
+    background: var(--color-base);
+  }
+  .page-content {
+    align-items: center;
+  }
+
+  .page__container {
+    width: 100%;
+  }
+}

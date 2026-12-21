@@ -1,0 +1,39 @@
+@import '../../base/breakpoints.pcss';
+
+@layer components {
+  .views-view {
+    .views-exposed-form {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 32px;
+
+      @media (--down-md) {
+        flex-direction: column;
+      }
+
+      .form-item {
+        margin: 0 !important;
+
+        @media (--down-md) {
+          width: 100%;
+        }
+
+        @media (--up-md) {
+          min-width: 180px;
+        }
+      }
+
+      .form-actions {
+        @media (--up-md) {
+          margin: 29px 0 0 auto;
+        }
+
+        .btn {
+          @media (--down-md) {
+            width: 100%;
+          }
+        }
+      }
+    }
+  }
+}

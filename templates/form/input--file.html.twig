@@ -1,0 +1,21 @@
+{#
+/**
+ * @file
+ * Default theme implementation for an 'input' #type form element.
+ *
+ * Available variables:
+ * - attributes: A list of HTML attributes for the input element.
+ * - children: Optional additional rendered elements.
+ *
+ * @see\Drupal\Core\Form\FormPreprocess::preprocessInput()
+ *
+ * @ingroup themeable
+ */
+#}
+{{ attach_library('demo_theme_2/input-upload') }}
+<div class="input-upload">
+  {{ icon('demo_icon_pack', 'upload', {size: 24}) }}
+  {{ 'Choose file'|t }}
+  <input{{ attributes }} />{{ children }}
+</div>
+

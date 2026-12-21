@@ -1,0 +1,202 @@
+@import '../base/breakpoints.pcss';
+
+@layer layouts {
+  .header {
+    --nav-gap: 16px;
+    background: var(--color-secondary);
+    color: var(--color-secondary-content);
+    fill: var(--color-secondary-content);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    .menu {
+      display: flex;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      gap: var(--nav-gap);
+      font-weight: var(--fw-medium);
+
+      @media (--up-mobile) {
+        align-items: center;
+      }
+    }
+  }
+
+  .header__container {
+    display: flex;
+    justify-content: space-between;
+    gap: clamp(16px, 2vw, 40px);
+    padding: 10px var(--container-gap);
+    align-items: center;
+
+    @media (--up-mobile) {
+      padding: 16px var(--container-gap);
+      display: grid;
+      grid-template-columns: 3fr 2fr 3fr;
+    }
+  }
+
+  .header__company {
+    font-weight: var(--fw-semibold);
+  }
+
+  .header-menu {
+    align-items: center;
+  }
+
+  @media (--up-mobile) {
+    .menu--main-center,
+    .menu--main {
+      --color: var(--color-secondary);
+      --link-active-bg: transparent;
+      --icon-active-bg: transparent;
+      --border-color: transparent;
+
+      :is(li) a, span:not(.icon) {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 12px 4px 4px;
+        text-decoration: none;
+        line-height: 1;
+        border-radius: 30px;
+        background: var(--link-active-bg);
+        border: 2px solid var(--border-color);
+        color: var(--color);
+        height: 52px;
+
+        &:not(:has(.icon)) {
+          padding: 12px 20px;
+        }
+
+        .icon {
+          display: flex;
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          padding: 8px;
+          background: var(--icon-active-bg);
+        }
+
+        &.is-active {
+          --color: var(--color-base-800);
+          --link-active-bg: #fff;
+          --icon-active-bg: var(--color-primary);
+          --border-color: #FFE2AD;
+          box-shadow: var(--shadow);
+        }
+      }
+    }
+
+    .menu--main-center {
+      --nav-gap: clamp(16px, 2vw, 64px);
+      justify-content: center;
+    }
+
+    .header__main,
+    .header__user {
+      display: flex;
+      align-items: center;
+    }
+
+    .header__user {
+      gap: clamp(16px, 2vw, 40px);
+      justify-content: end;
+    }
+
+    .header__main {
+      gap: clamp(16px, 2vw, 40px);
+    }
+
+    .header-menu__toggle,
+    .mobile-menu {
+      display: none;
+    }
+
+    .header-menu {
+      .btn-link {
+        margin-inline-end: 20px;
+      }
+    }
+  }
+
+  @media (--down-mobile) {
+    .header__company,
+    nav .menu--main-center,
+    nav .menu--main {
+      display: none !important;
+    }
+
+    .block--system-branding-block {
+      img {
+        width: auto;
+        max-height: 46px;
+      }
+    }
+  }
+
+  .header--menu-open {
+    .mobile-menu {
+      transform: translateX(0);
+    }
+  }
+
+  .mobile-menu {
+    position: fixed;
+    top: var(--drupal-displace-offset-top, 0);
+    left: 0;
+    height: 100svh;
+    width: 100%;
+    padding: var(--container-gap);
+    background: var(--color-base);
+    color: var(--color-base-content);
+    z-index: var(--z-mobile-menu);
+    transform: translateX(100%);
+    will-change: transform;
+    transition: transform var(--transition-func);
+
+
+    .menu {
+      flex-direction: column;
+      margin-bottom: var(--nav-gap);
+
+      svg {
+        display: none;
+      }
+
+      .is-active {
+        color: #6A75C5;
+      }
+    }
+  }
+
+  .mobile-menu__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--color-secondary);
+    color: var(--color-secondary-content);
+    padding: 10px var(--container-gap);
+    margin: calc(var(--container-gap) * -1);
+    margin-bottom: 10px;
+  }
+
+  .region--highlighted {
+    position: absolute;
+    top: calc(100% + 16px);
+    right: var(--container-gap);
+    max-width: 600px;
+  }
+
+  .header--grid {
+    background: var(--grid-bg-base),
+    var(--color-secondary);
+
+    .header-menu,
+    .block--system-branding-block {
+      backdrop-filter: blur(1px);
+    }
+  }
+}

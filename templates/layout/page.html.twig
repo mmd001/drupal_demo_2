@@ -1,0 +1,124 @@
+{#
+/**
+ * @file
+ * Olivero's theme implementation to display a single page.
+ *
+ * The doctype, html, head and body tags are not in this template. Instead they
+ * can be found in the html.html.twig template normally located in the
+ * core/modules/system directory.
+ *
+ * Available variables:
+ *
+ * General utility variables:
+ * - base_path: The base URL path of the Drupal installation. Will usually be
+ *   "/" unless you have installed Drupal in a sub-directory.
+ * - is_front: A flag indicating if the current page is the front page.
+ * - logged_in: A flag indicating if the user is registered and signed in.
+ * - is_admin: A flag indicating if the user has permission to access
+ *   administration pages.
+ *
+ * Site identity:
+ * - front_page: The URL of the front page. Use this instead of base_path when
+ *   linking to the front page. This includes the language domain or prefix.
+ *
+ * Page content (in order of occurrence in the default page.html.twig):
+ * - node: Fully loaded node, if there is an automatically-loaded node
+ *   associated with the page and the node ID is the second argument in the
+ *   page's path (e.g. node/12345 and node/12345/revisions, but not
+ *   comment/reply/12345).
+ *
+ * Regions:
+ * - page.header: Items for the header region.
+ * - page.highlighted: Items for the highlighted region.
+ * - page.content: The main content of the current page.
+ *
+ * @see \Drupal\Core\Theme\ThemePreprocess::preprocessPage()
+ * @see html.html.twig
+ */
+#}
+{{ attach_library('demo_theme_2/layout-base') }}
+
+ {% set header_class = [
+   'header',
+   is_front ? 'header--grid',
+ ] %}
+
+{% block header %}
+  {% if page.header %}
+    <header class="{{ header_class|join(' ') }}" role="banner">
+      <div class="header__container container">
+        <div class="header__main">
+          {{ page.header|without('demo_theme_2_maincenter', 'demo_theme_2_usercompaniesselect_2') }}
+        </div>
+        <div class="header__calendar">
+          {% if page.header.demo_theme_2_maincenter %}
+            {{ page.header.demo_theme_2_maincenter }}
+          {% endif %}
+        </div>
+        <div class="header__user">
+          {% if logged_in %}
+            <div class="header__company">
+              {{ drupal_block('demo_module_user_companies_select') }}
+            </div>
+          {% endif %}
+
+          <div class="header-menu menu">
+            {% if logged_in %}
+              <a class="header-menu__link" href="{{ path('demo_module.coming_soon') }}" aria-label="{{ 'Help'|t }}">
+                {{ icon('demo_icon_pack', 'question-mark', {size: 28}) }}
+              </a>
+              <a class="header-menu__link" href="{{ path('demo_module.coming_soon') }}" aria-label="{{ 'Notification'|t }}">
+                {{ icon('demo_icon_pack', 'bell', {size: 28}) }}
+              </a>
+              <a class="header-menu__avatar user-avatar" href="{{ path('user.edit', {'user': user.id }) }}" aria-label="{{ 'View my account' }}">
+                {% set user_name = user.getDisplayName()|default('unnamed') %}
+                {{ user_name|initials }}
+              </a>
+              <button class="header-menu__toggle js-mobile-open" type="button" aria-label="{{ 'Open menu'|t }}">
+                {{ icon('demo_icon_pack', 'menu', {size: 28}) }}
+              </button>
+            {% else %}
+              <a class="header-menu__link btn-link btn-link-secondary" href="{{ path('user.register') }}">Sign Up</a>
+              <a class="header-menu__link btn btn-primary-outline" href="{{ path('user.login') }}">Log in</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      <div class="mobile-menu" id="mobile-menu">
+        <div class="mobile-menu__header">
+          {% if logged_in %}
+            <div class="mobile-menu__company">
+              {{ drupal_block('demo_module_user_companies_select') }}
+            </div>
+          {% endif %}
+          <button class="mobile-menu__close js-mobile-close" type="button" aria-label="{{ 'Close menu'|t }}">
+            {{ icon('demo_icon_pack', 'close', {size: 28}) }}
+          </button>
+        </div>
+      </div>
+      {% block highlighted %}
+        {{ page.highlighted }}
+      {% endblock %}
+    </header>
+  {% endif %}
+{% endblock %}
+
+{% block main %}
+  <main class="page-content" role="main">
+    <div class="page__container container">
+      {% if page.content %}
+        {{ page.content }}
+      {% endif %}
+    </div>
+  </main>
+{% endblock %}
+
+{% block footer %}
+  {% if page.footer %}
+    <footer class="footer">
+      <div class="footer__container container">
+        {{ page.footer }}
+      </div>
+    </footer>
+  {% endif %}
+{% endblock %}

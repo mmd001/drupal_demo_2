@@ -1,0 +1,132 @@
+@layer base {
+  :root {
+    --container-w: 1680px;
+    --container-gap: 16px;
+
+    --font: 'Jost', sans-serif;
+    --fs-h1-hero: clamp(48px, 3.88vw + 20px, 80px);
+    --fs-h1: clamp(28px, 1.94vw + 16px, 48px);
+    --fs-h2: clamp(24px, 1.94vw + 16px, 40px);
+    --fw-light: 300;
+    --fw-normal: 400;
+    --fw-medium: 500;
+    --fw-semibold: 600;
+    --fw-bold: 700;
+    --fw-extrabold: 800;
+    --transition-func: .2s ease-in-out;
+    --z-mobile-menu: 1000;
+
+    --input-color: #5e5e5e;
+    --input-height: 42px;
+    --input-radius: 4px;
+    --input-px: 20px;
+    --input-py: 10px;
+
+    --input-switch-bg: #BABABA;
+    --input-switch-bg-active: var(--color-secondary);
+
+    --select-arrow: url('data:image/svg+xml,%3Csvg%20xmlns="http://www.w3.org/2000/svg"%20viewBox="0%200%2032%2032"%3E%3Cpath%20d="M0%209.76l1.784-1.76%2013.323%2013.147c0.24%200.234%200.555%200.363%200.893%200.363s0.653-0.129%200.893-0.363l13.323-13.147%201.784%201.76-13.323%2013.147c-0.714%200.705-1.665%201.093-2.677%201.093s-1.96-0.388-2.677-1.093l-13.323-13.147z"/%3E%3C/svg%3E');
+    --switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e");
+    --checkmark: url("data:image/svg+xml,%3Csvg viewBox='0 0 19 13' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23000000' d='M6.10692 12.8915C5.7951 12.8921 5.48624 12.831 5.19808 12.7119C4.90993 12.5927 4.64815 12.4178 4.42779 12.1972L0 7.77021L1.11942 6.65L5.54721 11.0778C5.69567 11.2262 5.897 11.3096 6.10692 11.3096C6.31684 11.3096 6.51817 11.2262 6.66663 11.0778L17.7444 0L18.8638 1.11942L7.78604 12.1972C7.56568 12.4178 7.30391 12.5927 7.01575 12.7119C6.72759 12.831 6.41874 12.8921 6.10692 12.8915Z'/%3E%3C/svg%3E");
+    --shadow: 0 0 4px 0 #00000040;
+    --shadow-active: 0 0 12px 0 #00000040;
+    --radius: 4px;
+    --border: 1px solid #acacac;
+
+    --loading: url("data:image/svg+xml,%3Csvg width='24' height='24' stroke='black' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cg transform-origin='center'%3E%3Ccircle cx='12' cy='12' r='9.5' fill='none' stroke-width='3' stroke-linecap='round'%3E%3CanimateTransform attributeName='transform' type='rotate' from='0 12 12' to='360 12 12' dur='2s' repeatCount='indefinite'/%3E%3Canimate attributeName='stroke-dasharray' values='0,150;42,150;42,150' keyTimes='0;0.475;1' dur='1.5s' repeatCount='indefinite'/%3E%3Canimate attributeName='stroke-dashoffset' values='0;-16;-59' keyTimes='0;0.475;1' dur='1.5s' repeatCount='indefinite'/%3E%3C/circle%3E%3C/g%3E%3C/svg%3E");
+    --loading-size: 1.5em;
+
+    /* Theme colors */
+    --color-primary: #08ADCA;
+    --color-primary-hover: color-mix(in srgb, var(--color-primary), #000 10%);
+    --color-primary-content: #FFFFFF;
+
+    --color-secondary: linear-gradient(90deg, #08ADCA 0%, #22C55E 100%);
+    --color-secondary-hover: linear-gradient(90deg, #08ADCA 0%, #08ADCA 100%);
+    --color-secondary-content: #fff;
+
+    --color-accent: #6a75c5;
+    --color-accent-hover: color-mix(in srgb, var(--color-accent), #000 10%);
+    --color-accent-content: #fff;
+
+    --color-base: #ffffff;
+    --color-base-100: #F8FAFC;
+    --color-base-200: #D3D3D3;
+    --color-base-300: #A2A2A2;
+    --color-base-400: #797979;
+    --color-base-500: #454545;
+    --color-base-600: #A2A2A2;
+    --color-base-700: #797979;
+    --color-base-800: #454545;
+    --color-base-content: #5e5e5e;
+
+    --color-neutral: #ecfbff;
+    --color-neutral-content: #5e5e5e;
+
+    /* Alert */
+    --color-info: #00bfff;
+    --color-info-content: #fff;
+
+    --color-success: #00d390;
+    --color-success-content: #004c39;
+
+    --color-warning: #eeaf00;
+    --color-warning-content: #411e03;
+
+    --color-error: #ff627d;
+    --color-error-content: #4d0218;
+
+    /* Calendar */
+    --color-calendar: #FFFFFF;
+    --color-calendar-border: #CDF7E3;
+    --color-calendar-group: #E4FFE3;
+    --color-off-day: #F6F6F6;
+    --color-holiday: #FFFCAB;
+    --calendar-not-approve-bg: repeating-linear-gradient(-45deg, rgba(0, 0, 0, .1) 0px 10px, rgba(255, 255, 255, 0) 10px 20px);
+
+    /* Leave types */
+    --color-birthday: #E72FBC;
+    --color-unpaid: #002780;
+    --color-bereavement: #5B5B5B;
+    --color-compensation: #3CDC26;
+    --color-sick: #FF4744;
+    --color-annual: #6644FF;
+
+    --spacing: 24px;
+
+    --grid-bg-base: repeating-linear-gradient(
+      to right,
+      #FFFFFF1A 0px,
+      #FFFFFF1A 1px,
+      transparent 1px,
+      transparent 44px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      #FFFFFF1A 0px,
+      #FFFFFF1A 1px,
+      transparent 1px,
+      transparent 44px
+    );
+
+    --grid-bg-calendar: repeating-linear-gradient(
+      to right,
+      var(--color-calendar-border) 0px,
+      var(--color-calendar-border) 1px,
+      transparent 1px,
+      transparent 44px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      var(--color-calendar-border) 0px,
+      var(--color-calendar-border) 1px,
+      transparent 1px,
+      transparent 44px
+    );
+
+    @media (--up-md) {
+      --spacing: 40px;
+      --input-height: 54px;
+    }
+  }
+}

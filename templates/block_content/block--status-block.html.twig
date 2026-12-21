@@ -1,0 +1,21 @@
+{{ attach_library('demo_theme_2/block-status-block') }}
+<div{{ attributes.addClass('block', 'block-status') }}>
+  {{ title_prefix }}
+  {% if label %}
+    <h2{{ title_attributes.addClass('block__title') }}>{{ label }}</h2>
+  {% endif %}
+  {{ title_suffix }}
+  <div class="container block-status__container">
+    <div class="block-status__body">
+      {{ content|without('field_image') }}
+      <a class="btn-link" href="/" onclick="if (document.referrer) { history.back(); return false; }">
+        {{ 'Back'|t }}
+      </a>
+    </div>
+    {% if content.field_image.0 %}
+      <div class="block-status__img">
+        {{ content.field_image }}
+      </div>
+    {% endif %}
+  </div>
+</div>

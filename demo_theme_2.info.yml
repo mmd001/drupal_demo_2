@@ -1,0 +1,39 @@
+name: Demo Theme 2
+type: theme
+description: A base theme using Drupal core markup and CSS.
+package: Demo
+version: 0.0.1
+core_version_requirement: ^11 || ^12
+base theme: false
+
+libraries:
+  - demo_theme_2/global
+
+regions:
+  header: Header
+  highlighted: Highlighted
+  aside: 'Aside (User Login)'
+  aside_hero: 'Aside Hero'
+  content: Content
+  footer: Footer
+
+libraries-extend:
+  core/drupal.ajax:
+    - demo_theme_2/ajax
+  core/drupal.dialog:
+    - demo_theme_2/dialog
+  core/drupal.autocomplete:
+    - demo_theme_2/autocomplete
+  select2/select2:
+    - demo_theme_2/select2
+
+libraries-override:
+  core/drupal.dialog:
+    css:
+      component:
+        assets/vendor/jquery.ui/themes/base/dialog.css: false
+        assets/vendor/jquery.ui/themes/base/button.css: false
+  core/internal.jquery_ui:
+    css:
+      theme:
+        assets/vendor/jquery.ui/themes/base/theme.css: false

@@ -1,0 +1,5 @@
+@layer themes {
+  html[data-theme="demo-rosewater"] {
+    color-scheme: light;
+  }
+}

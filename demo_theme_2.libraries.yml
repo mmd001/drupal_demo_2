@@ -1,0 +1,262 @@
+global:
+  css:
+    theme:
+      dist/css/main.css: { minified: true, weight: -400}
+  js:
+    js/main.js: {}
+    js/messages.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
+ajax:
+  js:
+    js/ajax.js: {}
+  dependencies:
+    - core/drupal
+
+autocomplete:
+  css:
+    component:
+      dist/css/components/jquery-ui/autocomplete.css: { minified: true }
+
+dialog:
+  css:
+    component:
+      dist/css/components/jquery-ui/dialog.css: { minified: true }
+  js:
+    js/dialog.js: {}
+  dependencies:
+    - core/jquery
+
+timeline:
+  css:
+    component:
+      dist/css/components/timeline/timeline.css: { minified: true }
+  dependencies:
+    - core/drupal.ajax
+    - core/drupal.dialog.ajax
+
+calendar:
+  css:
+    component:
+      dist/css/components/calendar/calendar.css: { minified: true }
+  dependencies:
+    - core/drupal.ajax
+    - core/drupal.dialog.ajax
+
+form-leave-request:
+  css:
+    component:
+      dist/css/components/form/form--leave-request.css: { minified: true }
+  js:
+    js/form-leave-request.js: { }
+  dependencies:
+    - demo_theme_2/daterangepicker
+
+form-user:
+  css:
+    component:
+      dist/css/components/form/form--user.css: { minified: true }
+
+form-user-cancel:
+  css:
+    component:
+      dist/css/components/form/form--user-cancel.css: { minified: true }
+
+form-user-company-select:
+  css:
+    component:
+      dist/css/components/form/form--user-company-select.css: { minified: true }
+
+image-widget:
+  css:
+    component:
+      dist/css/components/form/image-widget.css: { minified: true }
+
+input-upload:
+  css:
+    component:
+      dist/css/components/form/input-upload.css: { minified: true }
+
+rosewater:
+  css:
+    theme:
+      dist/css/themes/rosewater.css: { minified: true }
+
+seafoam:
+  css:
+    theme:
+      dist/css/themes/seafoam.css: { minified: true }
+
+daterangepicker:
+  css:
+    component:
+      /libraries/daterangepicker/daterangepicker.css: { }
+      dist/css/components/daterangepicker.css: {}
+  js:
+    /libraries/daterangepicker/moment.min.js: {}
+    /libraries/daterangepicker/daterangepicker.js: { }
+  dependencies:
+    - core/jquery
+
+timeline-tooltip:
+  css:
+    component:
+      dist/css/components/timeline/timeline-tooltip.css: { minified: true }
+  dependencies:
+    - core/drupal.ajax
+    - core/drupal.dialog.ajax
+
+menu-socail-meida:
+  css:
+    component:
+      dist/css/components/menu/menu--social-media.css: { minified: true }
+
+
+menu-account:
+  css:
+    component:
+      dist/css/components/menu/menu--account.css: { minified: true }
+
+demo-module-leave-types:
+  css:
+    component:
+      dist/css/components/demo-module/demo-module-leave-types.css: { minified: true }
+
+demo-module-calendar-summary:
+  css:
+    component:
+      dist/css/components/demo-module/demo-module-calendar-summary.css: { minified: true }
+  js:
+    js/demo-module-calendar-summary.js: { }
+  dependencies:
+    - core/once
+    - core/drupal
+    - demo_theme_2/swiper
+
+demo-module-summary-page:
+  css:
+    component:
+      dist/css/components/demo-module/demo-module-summary-page.css: { minified: true }
+
+demo-module-summary:
+  css:
+    component:
+      dist/css/components/demo-module/demo-module-summary.css: { minified: true }
+
+demo-module-user-current-plan:
+  css:
+    component:
+      dist/css/components/demo-module/demo-module-user-current-plan.css: { minified: true }
+
+demo-module-leave-request:
+  css:
+    component:
+      dist/css/components/demo-module/demo-module-leave-request.css: { minified: true }
+
+password-confirm:
+  css:
+    component:
+      dist/css/components/form/password-confirm.css: { minified: true }
+
+block-hero-login:
+  css:
+    component:
+      dist/css/components/block/block--hero-login.css: { minified: true }
+
+block-hero-front:
+  css:
+    component:
+      dist/css/components/block/block--hero-front.css: { minified: true }
+
+block-status-block:
+  css:
+    component:
+      dist/css/components/block/block--status-block.css: { minified: true }
+
+block-local-tasks-block:
+  css:
+    component:
+      dist/css/components/block/block--local-tasks-block.css: { minified: true }
+
+block-primary-admin-actions:
+  css:
+    component:
+      dist/css/components/block/block--primary-admin-actions.css: { minified: true }
+
+region-header:
+  css:
+    component:
+      dist/css/layouts/header.css: { minified: true }
+
+region-footer:
+  css:
+    component:
+      dist/css/layouts/footer.css: { minified: true }
+
+layout-base:
+  css:
+    component:
+      dist/css/layouts/layout.css: { minified: true }
+  dependencies:
+    - demo_theme_2/region-header
+    - demo_theme_2/region-footer
+
+page-account:
+  css:
+    component:
+      dist/css/layouts/page-account.css: { minified: true }
+  dependencies:
+    - demo_theme_2/region-header
+    - demo_theme_2/region-footer
+
+layout-aside-hero:
+  css:
+    component:
+      dist/css/layouts/aside-hero.css: { minified: true }
+  dependencies:
+    - demo_theme_2/region-footer
+
+page-node-page:
+  css:
+    component:
+      dist/css/layouts/page-node-page.css: { minified: true }
+
+service-mode:
+  css:
+    component:
+      dist/css/layouts/page-service-mode.css: { minified: true }
+  dependencies:
+    - demo_theme_2/layout-base
+    - demo_theme_2/menu-socail-meida
+    - demo_theme_2/block-status-block
+
+swiper:
+  css:
+    component:
+      libraries/swiper/swiper-bundle.min.css: { minified: true }
+  js:
+    libraries/swiper/swiper-bundle.min.js: { minified: true }
+
+coming_soon:
+  css:
+    component:
+      dist/css/components/coming-soon.css: { minified: true }
+  dependencies:
+    - demo_theme_2/block-status-block
+
+select2:
+  css:
+    component:
+      dist/css/components/form/select2.css: { minified: true }
+
+views:
+  css:
+    component:
+      dist/css/components/views/views-view.css: { minified: true }
+
+views_table:
+  css:
+    component:
+      dist/css/components/views/views-view-table.css: { minified: true }

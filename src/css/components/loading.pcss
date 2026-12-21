@@ -1,0 +1,24 @@
+@layer components {
+  .btn.ajax-throbber-element,
+  .loading {
+    position: relative;
+
+    &::after {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      content: '';
+      pointer-events: none;
+      aspect-ratio: 1;
+      vertical-align: middle;
+      width: var(--loading-size);
+      background-color: currentColor;
+      display: inline-block;
+      mask-image: var(--loading);
+      mask-position: 50%;
+      mask-size: 100%;
+      mask-repeat: no-repeat;
+    }
+  }
+}

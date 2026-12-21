@@ -1,0 +1,11 @@
+@import '../../base/breakpoints.pcss';
+
+@layer components {
+  .table-wrapper {
+    max-width: 100%;
+
+    @media (--down-md) {
+      overflow-x: auto;
+    }
+  }
+}

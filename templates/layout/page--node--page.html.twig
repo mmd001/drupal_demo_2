@@ -1,0 +1,14 @@
+{% extends '@demo_theme_2/layout/page.html.twig' %}
+
+{% block main %}
+  {{ attach_library('demo_theme_2/page-node-page') }}
+  {% if page.aside or page.content %}
+    <main class="page-content" role="main">
+      <div class="page__container">
+        {% if page.content %}
+          {{ page.content|without('demo_theme_2_page_title') }}
+        {% endif %}
+      </div>
+    </main>
+  {% endif %}
+{% endblock %}

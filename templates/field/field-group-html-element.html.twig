@@ -1,0 +1,34 @@
+{#
+/**
+ * @file
+ * Default theme implementation for a fieldgroup html element.
+ *
+ * Available variables:
+ * - title: Title of the group.
+ * - title_element: Element to wrap the title.
+ * - children: The children of the group.
+ * - wrapper_element: The html element to use
+ * - attributes: A list of HTML attributes for the group wrapper.
+ *
+ * @see template_preprocess_field_group_html_element()
+ *
+ * @ingroup themeable
+ */
+#}
+
+{% set content_class = [
+  'field-group__content',
+  collapsible ? 'field-group-wrapper',
+] %}
+
+{% set content_attribute = create_attribute() %}
+
+<{{ wrapper_element }} {{ attributes.addClass('field-group') }}>
+{% if title %}
+  <{{ title_element }}{{ title_attributes.addClass('field-group__title') }}>{{ title }}</{{ title_element }}>
+{% endif %}
+
+<div {{ content_attribute.addClass(content_class) }}>
+  {{children}}
+</div>
+</{{ wrapper_element }}>

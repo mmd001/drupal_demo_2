@@ -1,0 +1,59 @@
+@import '../../base/breakpoints.pcss';
+
+@layer components {
+  .menu--account {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    gap: 8px;
+
+    .menu--account {
+      margin: 12px 0;
+      padding-left: 48px;
+      list-style: square;
+    }
+
+    @media (--up-lg) {
+      gap: 12px;
+    }
+
+    a {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      fill: currentColor;
+      text-decoration: none;
+
+      &::before {
+        content: '';
+        display: block;
+        height: 2px;
+        background: var(--color-primary);
+        opacity: 0;
+        width: 0;
+        position: absolute;
+        top: calc(100% + 2px);
+        left: 0;
+        transition: all var(--transition-func);
+      }
+
+      &:hover:not(.is-active):not(.btn) {
+        &::before {
+          width: 100%;
+          opacity: 1;
+        }
+      }
+
+      &.is-active {
+        color: var(--color-primary) !important;
+        pointer-events: none;
+      }
+    }
+
+    .btn {
+      display: flex;
+      width: 100%;
+    }
+  }
+}

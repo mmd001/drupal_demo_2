@@ -1,0 +1,29 @@
+@import '../base/breakpoints.pcss';
+
+@layer layouts {
+  footer.footer {
+    margin: var(--spacing) 0 0;
+    padding: 16px 0;
+  }
+
+  .footer__container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    justify-content: center;
+    text-align: center;
+
+    @media (--up-md) {
+      gap: 16px;
+    }
+
+    .block__content {
+      text-transform: uppercase;
+      font-size: 12px;
+
+      @media (--up-md) {
+        font-size: 14px;
+      }
+    }
+  }
+}

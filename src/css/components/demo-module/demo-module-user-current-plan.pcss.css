@@ -1,0 +1,12 @@
+.demo-module-user-current-plan {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+  font-weight: var(--fw-semibold);
+  color: var(--color-base-500);
+
+  svg {
+    fill: var(--color);
+  }
+}

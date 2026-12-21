@@ -1,0 +1,38 @@
+{{ attach_library('demo_theme_2/block-hero-front') }}
+{% set img_dir = '/' ~ directory ~ '/img/components' %}
+
+<div{{ attributes.addClass('block', 'block-hero-front') }}>
+  {{ title_prefix }}
+  {% if label %}
+    <h2{{ title_attributes.addClass('block__title') }}>{{ label }}</h2>
+  {% endif %}
+  {{ title_suffix }}
+
+  <picture>
+    <source media="(min-width: 768px) and (max-widht: 1023px)" srcset="{{ img_dir ~ '/hero-front-bg-start-tablet.webp'}}" width="1500" height="578" type="image/webp" />
+    <source media="(min-width: 1024px)" srcset="{{ img_dir ~ '/hero-front-bg-start.webp'}}" width="1448" height="1536" type="image/webp" />
+    <img class="block-front-hero__bg block-front-hero__bg--start"
+         width="750" height="296"
+         src="{{ img_dir ~ '/hero-front-bg-start-mobile.webp'}}"
+         alt="{{ 'Hero background image'|t }}">
+  </picture>
+
+  <div class="container block-front-hero__container">
+    <div class="block-front-hero__body">
+      {{ content|without('field_image') }}
+    </div>
+    {% if content.field_image.0 %}
+      <div class="block-front-hero__img">
+        {{ content.field_image }}
+      </div>
+    {% endif %}
+  </div>
+  <picture>
+    <source media="(min-width: 768px) and (max-widht: 1023px)" srcset="{{ img_dir ~ '/hero-front-bg-end-tablet.webp'}}" width="1500" height="1176" type="image/webp" />
+    <source media="(min-width: 1024px)" srcset="{{ img_dir ~ '/hero-front-bg-end.webp'}}" width="1448" height="1536" type="image/webp" />
+    <img class="block-front-hero__bg block-front-hero__bg--end"
+         width="750" height="588"
+         src="{{ img_dir ~ '/hero-front-bg-end-mobile.webp'}}"
+         alt="{{ 'Second Hero background image'|t }}">
+  </picture>
+</div>

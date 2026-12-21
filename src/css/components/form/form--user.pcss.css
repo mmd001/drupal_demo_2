@@ -1,0 +1,65 @@
+@import '../../base/breakpoints.pcss';
+
+@layer components {
+  .user-form {
+    border-bottom: var(--border);
+    padding-bottom: var(--spacing);
+    margin-bottom: var(--spacing);
+
+    .field--name-user-picture {
+      .description {
+        margin-bottom: 24px;
+      }
+
+      .form-item {
+        border-bottom: var(--border);
+        padding-bottom: var(--spacing);
+        margin-bottom: var(--spacing);
+      }
+    }
+
+    .account-wrapper {
+      @media (--up-md) {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 24px;
+      }
+    }
+
+    .form-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+
+      @media (--up-md) {
+        flex-direction: row;
+      }
+
+      .btn {
+        @media (--down-md) {
+          width: 100%;
+        }
+      }
+    }
+  }
+
+  .user-change-password-form {
+    .form-item {
+      width: 100%;
+
+      @media (--up-md) {
+        max-width: calc(50% - 12px);
+      }
+
+      .form-item {
+        max-width: 100%;
+      }
+    }
+  }
+
+  .form-item--heading + .btn {
+    @media (--down-md) {
+      width: 100%;
+    }
+  }
+}

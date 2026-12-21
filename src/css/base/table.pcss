@@ -1,0 +1,52 @@
+@layer components {
+  div:has(>table.table) {
+    @media (--down-md) {
+      overflow-x: auto;
+    }
+  }
+
+  table.table {
+    width: 100%;
+    border: 1px solid var(--color-calendar-border);
+    border-collapse: collapse;
+
+    thead {
+      tr {
+        background: #FFE2AD;
+      }
+    }
+
+    th, td {
+      text-align: center;
+      padding: 16px;
+    }
+
+    th {
+      font-size: 14px;
+      text-transform: uppercase;
+      font-weight: var(--fw-medium);
+      color: var(--color-base-500);
+    }
+
+    td {
+      border: 1px solid var(--color-calendar-border);
+
+      ul {
+        display: inline-block;
+        margin: 0 auto;
+        text-align: left;
+      }
+
+      div.dropbutton-wrapper {
+        margin: 0 auto !important;
+        padding-right: 0 !important;
+
+        .dropbutton-widget {
+          top: 0;
+          left: calc(50% + 1rem);
+          transform: translateX(-50%);
+        }
+      }
+    }
+  }
+}

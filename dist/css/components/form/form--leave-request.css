@@ -1,0 +1,1 @@
+@layer components{.leave-request-form .field--name-date-from,.leave-request-form .field--name-date-to,.leave-request-form .field--name-user-id{display:none}.leave-request-form .form-item-daterangepicker{position:relative}:is(.leave-request-form .form-item-daterangepicker) .daterangepicker{left:0;top:100%}.leave-request-form textarea{min-height:11.25rem!important}}

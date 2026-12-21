@@ -1,0 +1,13 @@
+@layer components {
+  .menu--social-media {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+
+    li {
+      list-style: none;
+    }
+  }
+}

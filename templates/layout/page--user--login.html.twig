@@ -1,0 +1,32 @@
+{{ attach_library('demo_theme_2/layout-aside-hero') }}
+{% block header %}
+  <div class="highlighted-wrapper">
+    {{ page.highlighted }}
+  </div>
+{% endblock %}
+
+<div class="page__container">
+  {% if page.aside_hero %}
+    {{ page.aside_hero }}
+  {% endif %}
+  <div class="page-content">
+    {% if page.content %}
+      <main role="main">
+        {% if page.content %}
+          {{ page.content }}
+        {% endif %}
+      </main>
+    {% endif %}
+
+    {% block footer %}
+      {% if page.footer %}
+        <footer class="footer">
+          <div class="footer__container container">
+            {{ page.footer }}
+          </div>
+        </footer>
+      {% endif %}
+    {% endblock %}
+  </div>
+</div>
+

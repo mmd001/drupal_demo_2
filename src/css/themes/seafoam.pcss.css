@@ -1,0 +1,6 @@
+@layer themes {
+  html[data-theme="demo-seafoam"] {
+    color-scheme: light;
+    /*--color-primary: #FFD7E3;*/
+  }
+}

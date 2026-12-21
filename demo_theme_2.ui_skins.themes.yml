@@ -1,0 +1,13 @@
+demo-rosewater:
+  label: "Demo Rosewater (default)"
+  label_context: "color"
+  key: "data-theme"
+  target: html
+  library: 'demo_theme_2/rosewater'
+
+demo-seafoam:
+  label: "Demo Seafoam"
+  label_context: "color"
+  key: "data-theme"
+  target: html
+  library: 'demo_theme_2/seafoam'

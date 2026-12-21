@@ -1,0 +1,12 @@
+@layer components {
+  .field--inline {
+    display: flex;
+    gap: .125em;
+
+    .field-label {
+      &::after {
+        content: ':';
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+@layer components {
+  .block--local-tasks-block {
+    .block__content {
+      backdrop-filter: blur(6px);
+      color: var(--color-base-content);
+      padding: 16px;
+      border-radius: var(--radius);
+      /*box-shadow: var(--shadow);*/
+
+      ul {
+        display: flex;
+        gap: 16px;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+    }
+  }
+}
+

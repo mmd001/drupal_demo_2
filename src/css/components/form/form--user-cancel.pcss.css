@@ -1,0 +1,33 @@
+@layer components {
+  .user-cancel-form {
+    max-width: 640px;
+    margin: 0 auto;
+
+    .form-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-top: 16px;
+
+      .btn {
+        display: flex !important;
+      }
+    }
+  }
+
+  /* Modal View */
+  .ui-dialog:has(.user-cancel-form) {
+    .ui-dialog-buttonset.form-actions {
+      display: none !important;
+    }
+  }
+
+  /* Page View */
+  body:has(.user-cancel-form) {
+    .block--page-title-block h1 {
+      max-width: 640px;
+      margin: var(--spacing) auto;
+      text-align: center;
+    }
+  }
+}

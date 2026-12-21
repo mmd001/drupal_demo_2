@@ -1,0 +1,14 @@
+@layer layouts {
+  .header__container {
+    display: flex;
+    justify-content: center;
+
+    img {
+      max-height: 46px;
+    }
+  }
+
+  .page-content {
+    align-items: center;
+  }
+}

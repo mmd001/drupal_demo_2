@@ -1,0 +1,22 @@
+@import '../base/breakpoints.pcss';
+
+@layer layouts {
+  .dialog-off-canvas-main-canvas {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    margin-bottom: -1px;
+  }
+
+  .page-content {
+    display: flex;
+  }
+
+  body {
+    background: #F8FAFC;
+  }
+
+  main {
+    flex-grow: 1;
+  }
+}

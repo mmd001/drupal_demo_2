@@ -1,0 +1,42 @@
+{% extends '@demo_theme_2/layout/page.html.twig' %}
+
+ {% block highlighted %}
+   {{ page.highlighted|without('demo_theme_2_primary_local_tasks', 'demo_theme_2_secondary_local_tasks') }}
+ {% endblock %}
+
+{% block main %}
+  {% if page.aside or page.content %}
+    <main class="page-content" role="main">
+      <div class="page__container container">
+        {% if page.aside %}
+          {{ attach_library('demo_theme_2/page-account') }}
+          <div class="region region--aside">
+            <button class="page-aside__toggle" type="button">
+              <span id="page-aside__title">
+                {{ 'Menu'|t }}
+              </span>
+              {{ icon('demo_icon_pack', 'chevron-down', {size: 28}) }}
+            </button>
+            <div class="region__content">
+              {{ page.aside }}
+              <a class="btn btn-primary" href="{{ path('user.logout') }}">{{ 'Logout'|t }}</a>
+            </div>
+          </div>
+        {% endif %}
+        {% if page.content %}
+          <div class="region-content-wrapper">
+            <div class="region region--content-header">
+              {{ page.content.demo_theme_2_page_title }}
+              {{ page.content.demo_theme_2_primary_admin_actions }}
+            </div>
+
+            {{ page.content|without('demo_theme_2_page_title', 'demo_theme_2_primary_admin_actions') }}
+          </div>
+        {% endif %}
+      </div>
+    </main>
+  {% endif %}
+{% endblock %}
+
+{% block footer %}
+{% endblock %}

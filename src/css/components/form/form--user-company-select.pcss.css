@@ -1,0 +1,36 @@
+@layer components {
+  .form-user-company-select {
+
+    .form-item {
+      margin: 0;
+    }
+
+    .form-item-group-id {
+      .select2-selection--single,
+      select {
+        min-width: 100px;
+        color: var(--color-base);
+        background: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+        border: 0 none !important;
+        padding-top: 0 !important;
+        padding-left: 0 !important;
+        padding-bottom: 0 !important;
+        height: auto !important;
+
+        .select2-selection__rendered {
+          color: var(--color-base) !important;
+        }
+
+        .select2-selection__arrow {
+          background: var(--color-base) !important;
+          mask-image: var(--select-arrow);
+          mask-size: 1.25em;
+          mask-repeat: no-repeat;
+          mask-position: center;
+        }
+      }
+    }
+  }
+}

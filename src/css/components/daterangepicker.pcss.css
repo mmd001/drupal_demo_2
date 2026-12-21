@@ -1,0 +1,6 @@
+@layer components {
+  .daterangepicker {
+    --input-height: 38px;
+  }
+}
+

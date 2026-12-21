@@ -1,0 +1,22 @@
+@layer components {
+  .leave-request-form {
+    .field--name-date-from,
+    .field--name-date-to,
+    .field--name-user-id:has(input[disabled]) {
+      display: none;
+    }
+
+    .form-item-daterangepicker {
+      position: relative;
+
+      .daterangepicker {
+        top: 100%;
+        left: 0;
+      }
+    }
+
+    textarea {
+      min-height: 180px !important;
+    }
+  }
+}

@@ -1,0 +1,16 @@
+@layer components {
+  .block--local-actions-block {
+    .block__content,
+    ul {
+      padding: 0;
+      margin: 0;
+      display: flex;
+      gap: 8px;
+    }
+
+    li {
+      list-style: none;
+    }
+  }
+}
+

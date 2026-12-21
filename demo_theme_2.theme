@@ -1,0 +1,168 @@
+<?php
+
+/**
+ * @file
+ * Functions to support theming in the Stable9 theme.
+ */
+
+use Drupal\Component\Utility\Xss;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\node\NodeInterface;
+
+/**
+* Implements hook_theme_suggestions_HOOK_alter().
+*/
+function demo_theme_2_theme_suggestions_page_alter(array &$suggestions, array $variables) {
+  $route_match = \Drupal::routeMatch();
+  $route_name = $route_match->getRouteName();
+  if ($route_name === 'entity.node.canonical') {
+    $node = $route_match->getParameter('node');
+
+    if ($node instanceof NodeInterface) {
+      $suggestions[] = 'page__node__' . $node->bundle();
+    }
+  }
+
+  // Account page
+  if (in_array($route_name, _demo_theme_2_account_pages())) {
+    $suggestions[] = 'page__account';
+  }
+}
+
+function _demo_theme_2_account_pages() {
+  return [
+    'entity.group.canonical',
+    'entity.group.add_form',
+    'entity.group_relationship.create_form',
+    'entity.group_relationship.add_form',
+    'entity.group_relationship.canonical',
+    'entity.group_relationship.edit_form',
+    'entity.group_relationship.delete_form',
+    'entity.user.canonical',
+    'entity.user.edit_form',
+    'entity.holiday.canonical',
+    'entity.holiday.edit_form',
+    'entity.holiday.delete_form',
+    'entity.allowance_balance.canonical',
+    'entity.allowance_balance.edit_form',
+    'entity.allowance_balance.delete_form',
+    'demo_module.user_companies',
+    'demo_module.group.settings',
+//    'demo_module.my_year',
+//    'demo_module.summary',
+    'view.group_allowance_balance.list',
+    'view.group_hollidays.list',
+    'view.group_members.page_1',
+    'view.departments.list',
+    'view.leave_requests_list.group_list',
+  ];
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter().
+ */
+function demo_theme_2_theme_suggestions_block_alter(array &$suggestions, array &$variables) {
+  if (isset($variables['elements']['content']['#block_content'])) {
+    $block_content = $variables['elements']['content']['#block_content'];
+    $bundle = $block_content->bundle();
+    $suggestions[] = 'block__' . $bundle;
+  }
+}
+
+function demo_theme_2_theme_suggestions_container_alter(array &$suggestions, array $variables) {
+  if (!empty($variables['element']['#container_type'])) {
+    $suggestions[] = 'container__' . $variables['element']['#container_type'];
+  }
+}
+
+/**
+ * Implements hook_from_alter().
+ */
+function demo_theme_2_form_alter(array &$form, FormStateInterface $form_state, $form_id) {
+  switch ($form_id) {
+    case 'leave_request_add_form':
+    case 'leave_request_edit_form':
+    case 'toil_request_add_form':
+    case 'toil_request_edit_form':
+      $form['#attached']['library'][] = 'demo_theme_2/form-leave-request';
+      break;
+
+    case 'user_form':
+      $form['#attached']['library'][] = 'demo_theme_2/form-user';
+      break;
+
+    case 'user_company_select':
+      $form['#attributes']['class'][] = 'form-user-company-select';
+      $form['#attached']['library'][] = 'demo_theme_2/form-user-company-select';
+      break;
+
+    case 'user_cancel_form':
+      if ($form['actions']['cancel']) {
+        $form['actions']['cancel']['#attributes']['class'][] = 'btn';
+        $form['actions']['cancel']['#attributes']['class'][] = 'btn-primary-outline';
+      }
+      $form['#attached']['library'][] = 'demo_theme_2/form-user-cancel';
+      break;
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK().
+ */
+function demo_theme_2_preprocess_input__submit(&$variables) {
+  $button_variant = [
+    'btn-link',
+    'btn-primary',
+    'secondary',
+  ];
+
+  $variables['attributes']['class'][] = 'btn';
+  if (!empty($variables['element']['#button_type'])) {
+    $variables['attributes']['class'][] = 'btn-' . $variables['element']['#button_type'];
+  }
+
+  $variables['safe_value_label'] = Xss::filter($variables['attributes']['value'] ?? '');
+}
+
+/**
+ * Implements hook_preprocess_HOOK().
+ */
+function demo_theme_2_preprocess_form_element(&$variables) {
+  if ($variables['type'] === 'password_confirm') {
+    $variables['#attached']['library'][] = 'demo_theme_2/password-confirm';
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK().
+ */
+function demo_theme_2_preprocess_field__field_primary_cta(&$variables) {
+  if (!empty($variables['items'])) {
+    foreach ($variables['items'] as &$item) {
+      $item['content']['#attributes']['class'] = ['btn', 'btn-primary'];
+    }
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for menu.
+ */
+function demo_theme_2_preprocess_block__demo_theme_2_company(&$variables) {
+  $route_match = \Drupal::routeMatch();
+  if ($label = $route_match->getParameter('group')?->label()) {
+    $variables['custom_label'] = t('@name company', ['@name' => $label]);
+  }
+  else {
+    $variables['custom_label'] = t('Company');
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for menu.
+ */
+function demo_theme_2_preprocess_menu_local_action(&$variables) {
+  if (!empty($variables['link'])) {
+    $variables['link']['#options']['attributes']['class'][] = 'btn btn-primary';
+  }
+}
+

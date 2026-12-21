@@ -1,0 +1,64 @@
+{{ attach_library('demo_theme_2/timeline') }}
+<div class="demo-timeline">
+  <div class="demo-timeline__header">
+    <div class="demo-timeline__header-col">
+      <div class="demo-timeline__filter">
+        <div class="demo-timeline__filter-button">
+          {{ 'Filters'|t }}
+          {{ icon('demo_icon_pack', 'settings-sliders', { size: 22 }) }}
+        </div>
+        <div class="demo-timeline__filter-body"></div>
+      </div>
+    </div>
+
+    <div class="demo-timeline__header-col header-col--view">
+      <div class="demo-timeline__view">
+        {% if view_month_url %}
+          <a href="{{ view_month_url }}" class="demo-timeline__view-btn">{{ 'Month'|t }}</a>
+        {% else %}
+          <span class="demo-timeline__view-btn view-btn--active">{{ 'Month'|t }}</span>
+        {% endif %}
+        {% if view_mode == 'day'%}
+          <span class="demo-timeline__view-btn view-btn--active">{{ 'Day'|t }}</span>
+        {% else %}
+          <a href="{{ current_day_url }}" class="demo-timeline__view-btn">{{ 'Day'|t }}</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="demo-timeline__header-col header-col--nav">
+      {% set prev_label = view_mode == 'day' ? 'Previous day'|t : 'Previous month'|t %}
+      {% set next_label = view_mode == 'day' ? 'Next day'|t : 'Next month'|t %}
+
+      <nav class="timeline__nav" aria-label="{{ 'Calendar navigation'|t }}">
+        <a href="{{ prev_month_url }}" class="demo-timeline__nav-btn" rel="prev" aria-label="{{ prev_label }}">
+          {{ icon('demo_icon_pack', 'chevron-left', { size: 20 }) }}
+        </a>
+        <span class="demo-resource-timeline-month-title">{{ month_title }}</span>
+        <a href="{{ next_month_url }}" class="demo-timeline__nav-btn" rel="next" aria-label="{{ next_label }}">
+          {{ icon('demo_icon_pack', 'chevron-right', { size: 20 }) }}
+        </a>
+      </nav>
+      <a
+        href="{{ path('entity.leave_request.add_form') }}"
+        class="btn btn-primary use-ajax"
+        data-dialog-type="modal"
+        data-dialog-options='{"width":800}'
+      >
+        {{ '+ Add Book'|t }}
+      </a>
+    </div>
+  </div>
+
+
+
+  <div id="demo-resource-timeline">
+    <button id="demo-resource-timeline-toggle" type="button" aria-label="{{ 'Toggle sidebnar'|t }}" title="{{ 'Toggle sidebnar'|t }}">
+      {{ icon('demo_icon_pack', 'chevron-left', { size: 22 }) }}
+    </button>
+    <div class="loading"></div>
+  </div>
+  <div id="demo-resource-timeline__tooltip"></div>
+
+  {{ drupal_block('leave_types_block') }}
+</div>

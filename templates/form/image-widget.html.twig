@@ -1,0 +1,23 @@
+{#
+/**
+ * @file
+ * Default theme implementation for an image field widget.
+ *
+ * Available variables:
+ * - attributes: HTML attributes for the containing element.
+ * - data: Render elements of the image widget.
+ *
+ * @see \Drupal\image\Hook\ImageThemeHooks::preprocessImageWidget()
+ *
+ * @ingroup themeable
+ */
+#}
+{{ attach_library('demo_theme_2/image-widget') }}
+<div{{ attributes }}>
+  <div class="image-widget__preview">
+    {{ data.preview }}
+  </div>
+  <div class="image-widget__data">
+    {{ data|without('preview') }}
+  </div>
+</div>

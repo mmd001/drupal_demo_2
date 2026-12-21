@@ -1,0 +1,11 @@
+{{ attach_library('demo_theme_2/block-hero-login') }}
+<div{{ attributes.addClass('block', 'block-login-hero') }}>
+  {{ title_prefix }}
+  {% if label %}
+    <h2{{ title_attributes.addClass('block__title') }}>{{ label }}</h2>
+  {% endif %}
+  {{ title_suffix }}
+  {{ drupal_block('system_branding_block', { use_site_logo: true, use_site_name: false, use_site_slogan: false}) }}
+  {{ content }}
+  <img width="152" height="152" class="block-login-hero__decoration" src="{{ '/' ~ directory ~ '/img/components/aside-hero-calendar.png'}}" alt="{{ 'Aside decoration'|t }}">
+</div>

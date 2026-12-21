@@ -1,0 +1,26 @@
+{%
+  set title_classes = [
+  'field-label',
+  label_display == 'visually_hidden' ? 'visually-hidden',
+]
+%}
+
+{%
+  set classes = [
+  'field',
+  label_display ? 'field--' ~ label_display,
+  field_name|clean_class,
+]
+%}
+<div{{ attributes.addClass(classes) }}>
+  {% block field %}
+    {% if not label_hidden %}
+      <div{{ title_attributes.addClass(title_classes) }}>{{ label }}</div>
+    {% endif %}
+
+    {% for item in items %}
+      {{ item.content }}
+    {% endfor %}
+  {% endblock %}
+</div>
+

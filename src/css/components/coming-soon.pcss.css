@@ -1,0 +1,11 @@
+@layer components {
+  .block-coming-soon {
+    .btn {
+      margin-top: 16px;
+    }
+  }
+
+  .page__container {
+    margin: auto;
+  }
+}

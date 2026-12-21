@@ -1,0 +1,34 @@
+.ui-autocomplete-input {
+  background-size: var(--loading-size);
+  background-position: calc(100% - 12px) center !important;
+  padding-right: 46px;
+}
+
+ul.ui-autocomplete {
+  border-radius: var(--radius) !important;
+  background: var(--color-base);
+  box-shadow: var(--shadow);
+
+  .ui-menu-item {
+    a {
+      display: block;
+      padding: 10px 16px;
+      margin: 0;
+      border: 0 none !important;
+    }
+
+    &:first-child a {
+      border-radius: var(--radius) var(--radius) 0 0 !important;
+    }
+
+    &:last-child a {
+      border-radius:  0 0 var(--radius) var(--radius) !important;
+    }
+  }
+
+  .ui-state-active {
+    background: var(--color-primary-hover);
+    color: var(--color-primary-content)
+  }
+}
+
